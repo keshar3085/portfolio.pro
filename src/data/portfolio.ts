@@ -178,7 +178,6 @@ export const portfolioData: PortfolioData = {
   projects: [
     {
       title: "Cybersail Log Analysis Dashboard",
-      image: "/public/images/projects/cybersail-overview.webp",
       description:
         "Built a cybersecurity dashboard for BSP to analyze SSH authentication logs, identify brute-force attempts, detect suspicious activity, and visualize threat patterns.",
       tech: [
