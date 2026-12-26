@@ -248,13 +248,12 @@ export default function Home() {
   <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#58a6ff]/10 blur-3xl" />
   <div className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-[#58a6ff]/5 blur-3xl" />
 
-  <div className="relative grid items-center gap-10 lg:grid-cols-[0.75fr_1.25fr]">
+  <div className="relative grid items-center gap-10 lg:grid-cols-[minmax(280px,0.85fr)_minmax(0,1.15fr)]">
 
-    {/* LEFT SIDE — profile portrait */}
-{/* RIGHT SIDE — standalone profile portrait */}
+    {/* PROFILE PHOTO — LEFT COLUMN */}
     <motion.div
       variants={fadeUp}
-      className="relative flex items-center justify-center py-6 lg:py-0"
+      className="relative order-1 flex items-center justify-center py-6 lg:col-start-1 lg:row-start-1 lg:py-0"
     >
       {data.profileImage ? (
         <div className="rounded-full">
@@ -274,9 +273,8 @@ export default function Home() {
       )}
     </motion.div>
 
-    {/* RIGHT SIDE — introduction and description */}
-    {/* LEFT SIDE */}
-    <motion.div variants={fadeUp} className="space-y-6">
+    {/* INTRODUCTION AND DESCRIPTION — RIGHT COLUMN */}
+    <motion.div variants={fadeUp} className="order-2 space-y-6 lg:col-start-2 lg:row-start-1">
 
       <div className="inline-flex items-center gap-2 rounded-full border border-[#30363d] bg-[#0d1117] px-3 py-1.5">
         <span className="h-2 w-2 rounded-full bg-emerald-400" />
