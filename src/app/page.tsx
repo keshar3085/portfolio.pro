@@ -564,39 +564,72 @@ export default function Home() {
 
         <Section id="projects" title="Selected Work">
           <div className="space-y-5">
-            {data.projects.map((project) => (
-              <Card key={project.title} className="overflow-hidden p-0">
-                <div className="grid gap-0 md:grid-cols-[0.8fr_1.2fr]">
-                  <div className="h-56 border-b border-[#30363d] bg-[#0d1117] md:h-auto md:border-b-0 md:border-r">
+            {data.projects.map((project, index) => (
+              <Card
+                key={project.title}
+                className="group overflow-hidden border-[#30363d] bg-[#161b22] p-0 transition-all duration-300 hover:-translate-y-1 hover:border-[#58a6ff]/50 hover:shadow-xl hover:shadow-black/20"
+              >
+                <div className="grid gap-0 md:grid-cols-[0.85fr_1.15fr]">
+                  <div className="relative min-h-56 overflow-hidden border-b border-[#30363d] bg-[#0d1117] md:min-h-full md:border-b-0 md:border-r">
                     {project.image ? (
-                      <Image src={project.image} alt={project.title} width={800} height={500} className="h-full w-full object-cover" />
+                      <Image
+                        src={project.image}
+                        alt={`Preview of ${project.title}`}
+                        width={800}
+                        height={500}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                      />
                     ) : (
-                      <div className="flex h-full items-center justify-center text-sm text-[#8b949e]">Project Preview</div>
+                      <div className="flex h-full min-h-56 flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#161b22] to-[#0d1117] text-[#8b949e]">
+                        <Code2 className="h-9 w-9 text-[#58a6ff]/70" />
+                        <span className="font-mono text-xs uppercase tracking-[0.18em]">Project {String(index + 1).padStart(2, "0")}</span>
+                      </div>
                     )}
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0d1117]/35 to-transparent" />
+                    <span className="absolute left-4 top-4 rounded-md border border-[#30363d] bg-[#0d1117]/90 px-2.5 py-1 font-mono text-[10px] tracking-wider text-[#c9d1d9]">
+                      PROJECT {String(index + 1).padStart(2, "0")}
+                    </span>
                   </div>
-                  <div className="space-y-4 p-6">
-                    <p className="font-mono text-xs uppercase tracking-[0.15em] text-[#58a6ff]">Featured Project</p>
-                    <h3 className="text-xl font-semibold text-[#e6edf3]">{project.title}</h3>
-                    <p className="text-sm leading-6 text-[#c9d1d9]">{project.description}</p>
+                  <div className="flex flex-col gap-4 p-6 sm:p-7">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="font-mono text-xs uppercase tracking-[0.15em] text-[#58a6ff]">
+                        {index === 0 ? "Featured Project" : "Selected Project"}
+                      </p>
+                      {project.live && (
+                        <span className="inline-flex items-center gap-1.5 text-[11px] text-emerald-400">
+                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                          Live demo
+                        </span>
+                      )}
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-semibold leading-snug text-[#e6edf3] transition-colors group-hover:text-white sm:text-2xl">
+                        {project.title}
+                      </h3>
+                      <p className="mt-3 text-sm leading-7 text-[#b1bac4]">{project.description}</p>
+                    </div>
                     <div className="flex flex-wrap gap-2">
                       {project.tech.map((tech) => (
-                        <span key={tech} className="rounded-md border border-[#30363d] px-2 py-1 text-xs text-[#9da7b3]">
+                        <span
+                          key={tech}
+                          className="rounded-md border border-[#30363d] bg-[#0d1117] px-2.5 py-1.5 text-[11px] font-medium text-[#9da7b3] transition-colors group-hover:border-[#3d4652]"
+                        >
                           {tech}
                         </span>
                       ))}
                     </div>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="mt-auto flex flex-wrap gap-2 border-t border-[#30363d] pt-4">
                       {project.github && (
-                        <a href={project.github} target="_blank" rel="noreferrer">
-                          <Button variant="ghost">
-                            <Link2 className="h-4 w-4" /> GitHub
+                        <a href={project.github} target="_blank" rel="noreferrer" aria-label={`View ${project.title} source code on GitHub`}>
+                          <Button variant="ghost" className="gap-2 border border-[#30363d] hover:border-[#58a6ff]/60 hover:bg-[#21262d]">
+                            <Link2 className="h-4 w-4" /> Source Code
                           </Button>
                         </a>
                       )}
                       {project.live && (
-                        <a href={project.live} target="_blank" rel="noreferrer">
-                          <Button variant="ghost">
-                            <ExternalLink className="h-4 w-4" /> Live
+                        <a href={project.live} target="_blank" rel="noreferrer" aria-label={`Open ${project.title} live demo`}>
+                          <Button className="gap-2">
+                            <ExternalLink className="h-4 w-4" /> Live Demo
                           </Button>
                         </a>
                       )}
