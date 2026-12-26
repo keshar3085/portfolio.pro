@@ -248,8 +248,33 @@ export default function Home() {
   <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#58a6ff]/10 blur-3xl" />
   <div className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-[#58a6ff]/5 blur-3xl" />
 
-  <div className="relative grid items-center gap-10 lg:grid-cols-[1.25fr_0.75fr]">
+  <div className="relative grid items-center gap-10 lg:grid-cols-[0.75fr_1.25fr]">
 
+    {/* LEFT SIDE — profile portrait */}
+{/* RIGHT SIDE — standalone profile portrait */}
+    <motion.div
+      variants={fadeUp}
+      className="relative flex items-center justify-center py-6 lg:py-0"
+    >
+      {data.profileImage ? (
+        <div className="rounded-full">
+          <Image
+            src={data.profileImage}
+            alt={data.name || "Profile"}
+            width={420}
+            height={420}
+            priority
+            className="h-72 w-72 rounded-full object-cover object-[center_35%] transition-transform duration-500 hover:scale-[1.03] sm:h-80 sm:w-80 lg:h-[22rem] lg:w-[22rem]"
+          />
+        </div>
+      ) : (
+        <div className="flex h-72 w-72 items-center justify-center rounded-full bg-[#0d1117] font-mono text-5xl font-semibold text-[#e6edf3]">
+          {initials(data.name || "KS")}
+        </div>
+      )}
+    </motion.div>
+
+    {/* RIGHT SIDE — introduction and description */}
     {/* LEFT SIDE */}
     <motion.div variants={fadeUp} className="space-y-6">
 
@@ -356,29 +381,6 @@ export default function Home() {
         ))}
       </div>
 
-    </motion.div>
-
-    {/* RIGHT SIDE — standalone profile portrait */}
-    <motion.div
-      variants={fadeUp}
-      className="relative flex items-center justify-center py-6 lg:py-0"
-    >
-      {data.profileImage ? (
-        <div className="rounded-full">
-          <Image
-            src={data.profileImage}
-            alt={data.name || "Profile"}
-            width={420}
-            height={420}
-            priority
-            className="h-72 w-72 rounded-full object-cover object-[center_35%] transition-transform duration-500 hover:scale-[1.03] sm:h-80 sm:w-80 lg:h-[22rem] lg:w-[22rem]"
-          />
-        </div>
-      ) : (
-        <div className="flex h-72 w-72 items-center justify-center rounded-full bg-[#0d1117] font-mono text-5xl font-semibold text-[#e6edf3]">
-          {initials(data.name || "KS")}
-        </div>
-      )}
     </motion.div>
 
   </div>
