@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Briefcase, Code2, ExternalLink, Link2, Mail, Phone, Trophy, Menu, X } from "lucide-react";
+import { Briefcase, Code2, Cpu, Database, ExternalLink, Link2, Mail, Monitor, Phone, Terminal, Trophy, Wrench, Menu, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
