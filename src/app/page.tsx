@@ -133,7 +133,7 @@ export default function Home() {
           {data.name || "Keshar Sahu"}
         </p>
         <p className="text-[10px] text-[#8b949e]">
-          Data Science · Bhilai, Chhattisgarh
+          Bhilai, Chhattisgarh
         </p>
       </div>
     </a>
