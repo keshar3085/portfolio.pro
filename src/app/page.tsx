@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { portfolioData } from "@/data/portfolio";
 
-const navItems = ["About", "Skills", "Experience", "Projects", "Coding Dashboard", "Contact"];
+const navItems = ["About", "Skills", "Experience", "Projects", "Achievements", "Contact"];
 
 const fadeUp = {
   hidden: { opacity: 0, y: 16 },
@@ -74,7 +74,7 @@ export default function Home() {
   }, []);
 
   const data = portfolioData;
-  const githubUser = getUsername(data.codingProfiles.github) || "keshar3805"; // fallback updated to standard prefix match if needed
+  const githubUser = getUsername(data.codingProfiles.github) || "keshar3085";
 
   const stats = [
     { title: "Projects", value: data.projects.length },
