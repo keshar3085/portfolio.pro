@@ -47,6 +47,7 @@ export default function Home() {
   const [t, setT] = useState("");
   const [activeSection, setActiveSection] = useState("top");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [selectedImage, setSelectedImage] = useState<{ src: string; alt: string } | null>(null);
 
   useEffect(() => {
     setT(Date.now().toString());
@@ -575,15 +576,24 @@ export default function Home() {
                       {project.images?.length ? (
                         <div className="grid h-full min-h-56 grid-cols-2 grid-rows-2 gap-1.5 bg-[#0d1117] p-1.5">
                           {project.images.slice(0, 4).map((src, imageIndex) => (
-                            <div key={src} className="relative min-h-28 overflow-hidden rounded-md border border-[#30363d] bg-[#161b22]">
+                            <button
+                              key={src}
+                              type="button"
+                              onClick={() => setSelectedImage({ src, alt: `${project.title} screenshot ${imageIndex + 1}` })}
+                              aria-label={`View ${project.title} screenshot ${imageIndex + 1} larger`}
+                              className="group/image relative min-h-28 overflow-hidden rounded-md border border-[#30363d] bg-[#161b22] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#58a6ff]"
+                            >
                               <Image
                                 src={src}
                                 alt={`${project.title} screenshot ${imageIndex + 1}`}
                                 fill
                                 sizes="(max-width: 768px) 50vw, 25vw"
-                                className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                                className="object-cover transition-transform duration-300 group-hover/image:scale-105"
                               />
-                            </div>
+                              <span className="absolute inset-0 flex items-center justify-center bg-black/0 text-xs font-medium text-white opacity-0 transition group-hover/image:bg-black/35 group-hover/image:opacity-100">
+                                Click to preview
+                              </span>
+                            </button>
                           ))}
                         </div>
                       ) : (
@@ -765,6 +775,34 @@ export default function Home() {
           </div>
         </Section>
       </main>
+
+      {selectedImage && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Screenshot preview"
+          onClick={() => setSelectedImage(null)}
+        >
+          <button
+            type="button"
+            onClick={() => setSelectedImage(null)}
+            aria-label="Close image preview"
+            className="absolute right-4 top-4 z-10 rounded-full border border-white/20 bg-[#161b22] px-3 py-2 text-sm text-white transition hover:bg-[#30363d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#58a6ff]"
+          >
+            Close ✕
+          </button>
+          <div className="relative max-h-[88vh] w-full max-w-6xl" onClick={(event) => event.stopPropagation()}>
+            <Image
+              src={selectedImage.src}
+              alt={selectedImage.alt}
+              width={1600}
+              height={1200}
+              className="mx-auto max-h-[88vh] w-auto max-w-full rounded-lg object-contain shadow-2xl"
+            />
+          </div>
+        </div>
+      )}
     </>
   );
 }
