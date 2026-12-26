@@ -372,9 +372,9 @@ export default function Home() {
             <Image
               src={data.profileImage}
               alt={data.name || "Profile"}
-              width={112}
-              height={112}
-              className="h-28 w-28 shrink-0 rounded-2xl border border-[#58a6ff]/50 object-cover shadow-[0_0_24px_rgba(88,166,255,0.16)] transition-transform duration-500 hover:scale-105"
+              width={176}
+              height={176}
+              className="h-40 w-40 shrink-0 rounded-full border-2 border-[#58a6ff]/70 object-cover object-center shadow-[0_0_32px_rgba(88,166,255,0.24)] transition-transform duration-500 hover:scale-105 sm:h-44 sm:w-44"
             />
           ) : (
             <div className="flex h-[72px] w-[72px] items-center justify-center rounded-2xl border border-[#30363d] bg-[#0d1117] font-mono text-xl font-semibold text-[#e6edf3]">
