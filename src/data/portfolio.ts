@@ -75,7 +75,7 @@ export const portfolioData: PortfolioData = {
 
   resumeUrl: "/keshar_resume.pdf",
 
-  profileImage: "/images/keshar-profile.webp",
+  profileImage: "/keshar-profile.webp",
 
   codingProfiles: {
     github: "https://github.com/keshar3085",
