@@ -572,20 +572,10 @@ export default function Home() {
                 <div className="grid gap-0 md:grid-cols-[0.85fr_1.15fr]">
                   <div className="relative flex min-h-56 flex-col overflow-hidden border-b border-[#30363d] bg-[#0d1117] md:min-h-full md:border-b-0 md:border-r">
                     <div className="relative min-h-56 flex-1 overflow-hidden">
-                      {project.image ? (
-                        <Image
-                          src={project.image}
-                          alt={`Preview of ${project.title}`}
-                          width={800}
-                          height={500}
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                        />
-                      ) : (
-                        <div className="flex h-full min-h-56 flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#161b22] to-[#0d1117] text-[#8b949e]">
-                          <Code2 className="h-9 w-9 text-[#58a6ff]/70" />
-                          <span className="font-mono text-xs uppercase tracking-[0.18em]">Project {String(index + 1).padStart(2, "0")}</span>
-                        </div>
-                      )}
+                      <div className="flex h-full min-h-56 flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#161b22] to-[#0d1117] text-[#8b949e]">
+                        <Code2 className="h-9 w-9 text-[#58a6ff]/70" />
+                        <span className="font-mono text-xs uppercase tracking-[0.18em]">Project {String(index + 1).padStart(2, "0")}</span>
+                      </div>
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0d1117]/35 to-transparent" />
                       <span className="absolute left-4 top-4 rounded-md border border-[#30363d] bg-[#0d1117]/90 px-2.5 py-1 font-mono text-[10px] tracking-wider text-[#c9d1d9]">
                         PROJECT {String(index + 1).padStart(2, "0")}
