@@ -358,78 +358,27 @@ export default function Home() {
 
     </motion.div>
 
-    {/* RIGHT SIDE */}
+    {/* RIGHT SIDE — standalone profile portrait */}
     <motion.div
       variants={fadeUp}
-      className="relative flex flex-col gap-4"
+      className="relative flex items-center justify-center py-6 lg:py-0"
     >
-
-      {/* PROFILE CARD */}
-      <Card className="border-[#30363d] bg-[#161b22]/90 p-6 shadow-xl backdrop-blur">
-        <div className="flex flex-col items-center gap-5 text-center">
-
-          {data.profileImage ? (
-            <div className="rounded-full bg-gradient-to-br from-[#58a6ff] via-[#2f81f7] to-[#1f6feb] p-[3px] shadow-[0_0_42px_rgba(88,166,255,0.28)]">
-              <Image
-                src={data.profileImage}
-                alt={data.name || "Profile"}
-                width={320}
-                height={320}
-                priority
-                className="h-64 w-64 rounded-full border-4 border-[#0d1117] object-cover object-[center_35%] transition-transform duration-500 hover:scale-[1.03] sm:h-72 sm:w-72"
-              />
-            </div>
-          ) : (
-            <div className="flex h-64 w-64 items-center justify-center rounded-full border-2 border-[#58a6ff]/70 bg-[#0d1117] font-mono text-5xl font-semibold text-[#e6edf3]">
-              {initials(data.name || "KS")}
-            </div>
-          )}
-
-          <div>
-            <p className="text-xl font-semibold text-[#e6edf3]">
-              {data.name}
-            </p>
-
-            <p className="mt-1 text-sm text-[#8b949e]">
-              {data.location}
-            </p>
-          </div>
-
+      {data.profileImage ? (
+        <div className="rounded-full bg-gradient-to-br from-[#58a6ff] via-[#2f81f7] to-[#1f6feb] p-1 shadow-[0_0_60px_rgba(88,166,255,0.30)]">
+          <Image
+            src={data.profileImage}
+            alt={data.name || "Profile"}
+            width={420}
+            height={420}
+            priority
+            className="h-72 w-72 rounded-full border-4 border-[#0d1117] object-cover object-[center_35%] transition-transform duration-500 hover:scale-[1.03] sm:h-80 sm:w-80 lg:h-[22rem] lg:w-[22rem]"
+          />
         </div>
-
-        <div className="mt-6 space-y-3 border-t border-[#30363d] pt-5">
-
-          <p className="break-all text-sm text-[#9da7b3]">
-            {data.email}
-          </p>
-
-          <p className="text-sm text-[#9da7b3]">
-            {data.phone}
-          </p>
-
-          <a
-            href={data.codingProfiles.github}
-            target="_blank"
-            rel="noreferrer"
-            className="block text-sm text-[#58a6ff] hover:underline"
-          >
-            github.com/keshar3085
-          </a>
-
+      ) : (
+        <div className="flex h-72 w-72 items-center justify-center rounded-full border-2 border-[#58a6ff]/70 bg-[#0d1117] font-mono text-5xl font-semibold text-[#e6edf3]">
+          {initials(data.name || "KS")}
         </div>
-      </Card>
-
-      {/* DEVELOPER ILLUSTRATION */}
-      <Card className="overflow-hidden border-[#30363d] bg-[#0d1117] p-0">
-        <Image
-          src="/dev-iso.svg"
-          alt="Developer illustration"
-          width={720}
-          height={560}
-          className="h-auto w-full opacity-90 transition-transform duration-500 hover:scale-[1.02]"
-        />
-      </Card>
-
+      )}
     </motion.div>
 
   </div>
