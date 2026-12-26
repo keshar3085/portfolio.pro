@@ -119,7 +119,7 @@ When useful, guide visitors to the relevant GitHub, live demo, LinkedIn, or resu
       method: "POST",
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        model: process.env.OPENAI_MODEL || "gpt-6.3-astra",
+        model: process.env.OPENAI_MODEL || "gpt-4.1-mini",
         instructions,
         input,
         tools,
@@ -151,7 +151,7 @@ When useful, guide visitors to the relevant GitHub, live demo, LinkedIn, or resu
         method: "POST",
         headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
         body: JSON.stringify({
-          model: process.env.OPENAI_MODEL || "gpt-6.3-astra",
+          model: process.env.OPENAI_MODEL || "gpt-4.1-mini",
           instructions,
           input,
           tools,
