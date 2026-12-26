@@ -570,25 +570,54 @@ export default function Home() {
                 className="group overflow-hidden border-[#30363d] bg-[#161b22] p-0 transition-all duration-300 hover:-translate-y-1 hover:border-[#58a6ff]/50 hover:shadow-xl hover:shadow-black/20"
               >
                 <div className="grid gap-0 md:grid-cols-[0.85fr_1.15fr]">
-                  <div className="relative min-h-56 overflow-hidden border-b border-[#30363d] bg-[#0d1117] md:min-h-full md:border-b-0 md:border-r">
-                    {project.image ? (
-                      <Image
-                        src={project.image}
-                        alt={`Preview of ${project.title}`}
-                        width={800}
-                        height={500}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                      />
-                    ) : (
-                      <div className="flex h-full min-h-56 flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#161b22] to-[#0d1117] text-[#8b949e]">
-                        <Code2 className="h-9 w-9 text-[#58a6ff]/70" />
-                        <span className="font-mono text-xs uppercase tracking-[0.18em]">Project {String(index + 1).padStart(2, "0")}</span>
+                  <div className="relative flex min-h-56 flex-col overflow-hidden border-b border-[#30363d] bg-[#0d1117] md:min-h-full md:border-b-0 md:border-r">
+                    <div className="relative min-h-56 flex-1 overflow-hidden">
+                      {project.image ? (
+                        <Image
+                          src={project.image}
+                          alt={`Preview of ${project.title}`}
+                          width={800}
+                          height={500}
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                        />
+                      ) : (
+                        <div className="flex h-full min-h-56 flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#161b22] to-[#0d1117] text-[#8b949e]">
+                          <Code2 className="h-9 w-9 text-[#58a6ff]/70" />
+                          <span className="font-mono text-xs uppercase tracking-[0.18em]">Project {String(index + 1).padStart(2, "0")}</span>
+                        </div>
+                      )}
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0d1117]/35 to-transparent" />
+                      <span className="absolute left-4 top-4 rounded-md border border-[#30363d] bg-[#0d1117]/90 px-2.5 py-1 font-mono text-[10px] tracking-wider text-[#c9d1d9]">
+                        PROJECT {String(index + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+                    {project.title.toLowerCase().includes("cybersail") && (
+                      <div className="grid grid-cols-3 gap-2 border-t border-[#30363d] bg-[#0d1117] p-3">
+                        {[
+                          { src: "/public/images/projects/cybersail-analytics.webp", label: "Analytics" },
+                          { src: "/public/images/projects/cybersail-attempt-analysis.webp", label: "Login analysis" },
+                          { src: "/public/images/projects/cybersail-insights.webp", label: "Key insights" },
+                        ].map((shot) => (
+                          <a
+                            key={shot.src}
+                            href={shot.src}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={`Open CyberSail ${shot.label} screenshot`}
+                            className="group/shot overflow-hidden rounded-lg border border-[#30363d] bg-[#161b22] transition-colors hover:border-[#58a6ff]/70"
+                          >
+                            <Image
+                              src={shot.src}
+                              alt={`CyberSail ${shot.label} screenshot`}
+                              width={240}
+                              height={150}
+                              className="aspect-[8/5] w-full object-cover transition-transform duration-300 group-hover/shot:scale-105"
+                            />
+                            <span className="block truncate px-2 py-1.5 text-center text-[10px] text-[#9da7b3]">{shot.label}</span>
+                          </a>
+                        ))}
                       </div>
                     )}
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0d1117]/35 to-transparent" />
-                    <span className="absolute left-4 top-4 rounded-md border border-[#30363d] bg-[#0d1117]/90 px-2.5 py-1 font-mono text-[10px] tracking-wider text-[#c9d1d9]">
-                      PROJECT {String(index + 1).padStart(2, "0")}
-                    </span>
                   </div>
                   <div className="flex flex-col gap-4 p-6 sm:p-7">
                     <div className="flex flex-wrap items-center justify-between gap-2">
