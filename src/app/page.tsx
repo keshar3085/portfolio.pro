@@ -364,18 +364,18 @@ export default function Home() {
       className="relative flex items-center justify-center py-6 lg:py-0"
     >
       {data.profileImage ? (
-        <div className="rounded-full bg-gradient-to-br from-[#58a6ff] via-[#2f81f7] to-[#1f6feb] p-1 shadow-[0_0_60px_rgba(88,166,255,0.30)]">
+        <div className="rounded-full">
           <Image
             src={data.profileImage}
             alt={data.name || "Profile"}
             width={420}
             height={420}
             priority
-            className="h-72 w-72 rounded-full border-4 border-[#0d1117] object-cover object-[center_35%] transition-transform duration-500 hover:scale-[1.03] sm:h-80 sm:w-80 lg:h-[22rem] lg:w-[22rem]"
+            className="h-72 w-72 rounded-full object-cover object-[center_35%] transition-transform duration-500 hover:scale-[1.03] sm:h-80 sm:w-80 lg:h-[22rem] lg:w-[22rem]"
           />
         </div>
       ) : (
-        <div className="flex h-72 w-72 items-center justify-center rounded-full border-2 border-[#58a6ff]/70 bg-[#0d1117] font-mono text-5xl font-semibold text-[#e6edf3]">
+        <div className="flex h-72 w-72 items-center justify-center rounded-full bg-[#0d1117] font-mono text-5xl font-semibold text-[#e6edf3]">
           {initials(data.name || "KS")}
         </div>
       )}
