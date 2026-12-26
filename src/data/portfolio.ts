@@ -149,6 +149,16 @@ export const portfolioData: PortfolioData = {
     },
 
     {
+      company: "Satellite Image Super Resolution",
+      role: "Deep Learning Project",
+      duration: "2024",
+      responsibilities: [
+        "Developed an SRGAN-based deep learning model to enhance low-resolution satellite images into high-resolution outputs.",
+        "Applied Python, GANs, and deep learning techniques for satellite image enhancement and detail preservation.",
+      ],
+    },
+
+    {
       company: "Lenovo LEAP - NextGen Scholar Program",
       role: "Artificial Intelligence Learner",
       duration: "2025",
