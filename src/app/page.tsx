@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Briefcase, Code2, ExternalLink, Link2, Mail, Phone, Trophy } from "lucide-react";
+import { Briefcase, Code2, ExternalLink, Link2, Mail, Phone, Trophy, Menu, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -46,6 +46,7 @@ function initials(name: string) {
 export default function Home() {
   const [t, setT] = useState("");
   const [activeSection, setActiveSection] = useState("top");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     setT(Date.now().toString());
@@ -184,8 +185,55 @@ export default function Home() {
         Resume ↗
       </a>
 
+      <button
+        type="button"
+        aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+        aria-expanded={mobileMenuOpen}
+        aria-controls="mobile-navigation"
+        onClick={() => setMobileMenuOpen((open) => !open)}
+        className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#30363d] bg-[#161b22] text-[#e6edf3] transition-colors hover:border-[#58a6ff]/60 md:hidden"
+      >
+        {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+      </button>
+
     </div>
   </nav>
+
+  {mobileMenuOpen && (
+    <div id="mobile-navigation" className="border-t border-[#30363d] bg-[#0d1117] px-4 py-3 md:hidden">
+      <ul className="mx-auto grid max-w-6xl gap-1">
+        {navItems.map((item) => {
+          const id = sectionId(item);
+          return (
+            <li key={item}>
+              <a
+                href={`#${id}`}
+                onClick={() => setMobileMenuOpen(false)}
+                aria-current={activeSection === id ? "location" : undefined}
+                className={`block rounded-lg px-3 py-2.5 text-sm transition-colors ${
+                  activeSection === id
+                    ? "bg-[#161b22] font-medium text-[#e6edf3]"
+                    : "text-[#9da7b3] hover:bg-[#161b22] hover:text-[#e6edf3]"
+                }`}
+              >
+                {item}
+              </a>
+            </li>
+          );
+        })}
+        <li className="pt-1">
+          <a
+            href={data.resumeUrl || "#"}
+            target="_blank"
+            rel="noreferrer"
+            className="block rounded-lg border border-[#30363d] px-3 py-2.5 text-sm font-medium text-[#e6edf3] hover:border-[#58a6ff]/60"
+          >
+            Resume ↗
+          </a>
+        </li>
+      </ul>
+    </div>
+  )}
 </header>
       <main className="mx-auto w-full max-w-6xl px-4 pb-20 pt-8 sm:px-8">
 <motion.section
