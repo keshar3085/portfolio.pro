@@ -12,7 +12,6 @@ export type ProjectItem = {
   tech: string[];
   github?: string;
   live?: string;
-  image?: string;
 };
 
 export type EducationItem = {
