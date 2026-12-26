@@ -476,18 +476,51 @@ export default function Home() {
 </Section>
 
         <Section id="skills" title="Tech Stack">
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {data.skills.map((group) => (
-              <Card key={group.title} className="p-5">
-                <p className="mb-3 font-mono text-sm text-[#e6edf3]">{group.title}</p>
-                <div className="flex flex-wrap gap-2">
-                  {group.skills.map((skill) => (
-                    <span key={skill} className="rounded-md border border-[#30363d] bg-[#0d1117] px-2.5 py-1 text-xs text-[#c9d1d9]">
-                      {skill}
+          <div className="mb-6 flex flex-col gap-3 border-b border-[#30363d] pb-5 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#8b949e]">The tools behind the work</p>
+              <h3 className="mt-2 text-2xl font-semibold tracking-tight text-[#e6edf3] sm:text-3xl">
+                My technical <span className="text-[#58a6ff]">toolkit.</span>
+              </h3>
+            </div>
+            <span className="w-fit rounded-full border border-[#30363d] bg-[#161b22] px-3 py-1.5 font-mono text-[11px] text-[#9da7b3]">
+              {String(data.skills.reduce((total, group) => total + group.skills.length, 0)).padStart(2, "0")} technologies & tools
+            </span>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            {data.skills.map((group, index) => (
+              <div
+                key={group.title}
+                className="group relative overflow-hidden rounded-2xl border border-[#30363d] bg-[#0d1117] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#58a6ff]/60 hover:bg-[#111820]"
+              >
+                <div className="absolute right-0 top-0 h-24 w-24 rounded-full bg-[#58a6ff]/[0.04] blur-2xl transition-colors group-hover:bg-[#58a6ff]/[0.1]" />
+                <div className="relative">
+                  <div className="mb-5 flex items-center justify-between">
+                    <span className="font-mono text-[11px] tracking-[0.18em] text-[#58a6ff]">
+                      STACK / {String(index + 1).padStart(2, "0")}
                     </span>
-                  ))}
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#30363d] bg-[#161b22] font-mono text-xs text-[#8b949e] transition-colors group-hover:border-[#58a6ff]/40 group-hover:text-[#58a6ff]">
+                      {String(group.skills.length).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <h4 className="mb-4 text-lg font-semibold text-[#e6edf3]">{group.title}</h4>
+                  <div className="flex flex-wrap gap-2">
+                    {group.skills.map((skill, skillIndex) => (
+                      <span
+                        key={skill}
+                        className="inline-flex items-center gap-2 rounded-lg border border-[#30363d] bg-[#161b22] px-3 py-2 text-xs text-[#c9d1d9] transition-all duration-200 hover:border-[#58a6ff]/50 hover:bg-[#1c2632] hover:text-white"
+                      >
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#58a6ff]/70" />
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="mt-6 h-px w-full bg-[#30363d]">
+                    <div className="h-px w-1/3 bg-[#58a6ff]/70 transition-all duration-500 group-hover:w-full" />
+                  </div>
                 </div>
-              </Card>
+              </div>
             ))}
           </div>
         </Section>
