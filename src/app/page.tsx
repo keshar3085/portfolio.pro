@@ -590,13 +590,16 @@ export default function Home() {
                       ))}
                     </div>
                     <div className="mt-auto flex flex-wrap gap-2 border-t border-[#30363d] pt-4">
-                      {project.github && (
-                        <a href={project.github} target="_blank" rel="noreferrer" aria-label={`View ${project.title} source code on GitHub`}>
-                          <Button variant="ghost" className="gap-2 border border-[#30363d] hover:border-[#58a6ff]/60 hover:bg-[#21262d]">
-                            <Link2 className="h-4 w-4" /> Source Code
-                          </Button>
-                        </a>
-                      )}
+                      <a
+                        href={project.github || data.codingProfiles.github || "https://github.com/keshar3085"}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={project.github ? `View ${project.title} source code on GitHub` : `Explore ${project.title} related repositories on GitHub`}
+                      >
+                        <Button variant="ghost" className="gap-2 border border-[#30363d] hover:border-[#58a6ff]/60 hover:bg-[#21262d]">
+                          <Link2 className="h-4 w-4" /> {project.github ? "Source Code" : "GitHub Profile"}
+                        </Button>
+                      </a>
                       {project.live && (
                         <a href={project.live} target="_blank" rel="noreferrer" aria-label={`Open ${project.title} live demo`}>
                           <Button className="gap-2">
