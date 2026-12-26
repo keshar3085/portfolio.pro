@@ -233,6 +233,7 @@ export const portfolioData: PortfolioData = {
         "SRGAN",
         "Deep Learning",
       ],
+      live: "https://satellite-image-super-resolution-ux.vercel.app/",
     },
   ],
 
