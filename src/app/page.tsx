@@ -366,24 +366,27 @@ export default function Home() {
 
       {/* PROFILE CARD */}
       <Card className="border-[#30363d] bg-[#161b22]/90 p-6 shadow-xl backdrop-blur">
-        <div className="flex items-center gap-4">
+        <div className="flex flex-col items-center gap-5 text-center">
 
           {data.profileImage ? (
-            <Image
-              src={data.profileImage}
-              alt={data.name || "Profile"}
-              width={176}
-              height={176}
-              className="h-40 w-40 shrink-0 rounded-full border-2 border-[#58a6ff]/70 object-cover object-center shadow-[0_0_32px_rgba(88,166,255,0.24)] transition-transform duration-500 hover:scale-105 sm:h-44 sm:w-44"
-            />
+            <div className="rounded-full bg-gradient-to-br from-[#58a6ff] via-[#2f81f7] to-[#1f6feb] p-[3px] shadow-[0_0_42px_rgba(88,166,255,0.28)]">
+              <Image
+                src={data.profileImage}
+                alt={data.name || "Profile"}
+                width={320}
+                height={320}
+                priority
+                className="h-64 w-64 rounded-full border-4 border-[#0d1117] object-cover object-[center_35%] transition-transform duration-500 hover:scale-[1.03] sm:h-72 sm:w-72"
+              />
+            </div>
           ) : (
-            <div className="flex h-[72px] w-[72px] items-center justify-center rounded-2xl border border-[#30363d] bg-[#0d1117] font-mono text-xl font-semibold text-[#e6edf3]">
+            <div className="flex h-64 w-64 items-center justify-center rounded-full border-2 border-[#58a6ff]/70 bg-[#0d1117] font-mono text-5xl font-semibold text-[#e6edf3]">
               {initials(data.name || "KS")}
             </div>
           )}
 
           <div>
-            <p className="text-lg font-semibold text-[#e6edf3]">
+            <p className="text-xl font-semibold text-[#e6edf3]">
               {data.name}
             </p>
 
