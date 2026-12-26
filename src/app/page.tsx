@@ -261,11 +261,11 @@ export default function Home() {
       </div>
 
       <div className="space-y-3">
-        <p className="font-mono text-xs font-medium uppercase tracking-[0.25em] text-[#58a6ff]">
+        <motion.p variants={fadeUp} className="font-mono text-xs font-medium uppercase tracking-[0.25em] text-[#58a6ff]">
           CSE (Data Science) Student
         </p>
 
-        <h1 className="font-mono text-4xl font-bold tracking-tight text-[#e6edf3] sm:text-5xl lg:text-6xl">
+        <motion.h1 variants={fadeUp} className="font-mono text-4xl font-bold tracking-tight text-[#e6edf3] sm:text-5xl lg:text-6xl">
           {data.name || "Keshar Sahu"}
           <span className="mt-2 block h-1.5 w-20 rounded-full bg-gradient-to-r from-[#58a6ff] to-[#2f81f7]" />
         </h1>
@@ -374,7 +374,7 @@ export default function Home() {
               alt={data.name || "Profile"}
               width={72}
               height={72}
-              className="h-[72px] w-[72px] rounded-2xl border border-[#30363d] object-cover"
+              className="h-[72px] w-[72px] rounded-2xl border border-[#58a6ff]/50 object-cover shadow-[0_0_24px_rgba(88,166,255,0.16)] transition-transform duration-500 hover:scale-105"
             />
           ) : (
             <div className="flex h-[72px] w-[72px] items-center justify-center rounded-2xl border border-[#30363d] bg-[#0d1117] font-mono text-xl font-semibold text-[#e6edf3]">
