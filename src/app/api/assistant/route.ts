@@ -130,8 +130,22 @@ When useful, guide visitors to the relevant GitHub, live demo, LinkedIn, or resu
 
     if (!response.ok) {
       const errorBody = await response.text();
-      console.error("OpenAI API error:", response.status, errorBody.slice(0, 500));
-      return NextResponse.json({ error: response.status === 429 ? "The assistant is busy right now. Please try again in a moment." : "The assistant couldn't respond right now. Please try again." }, { status: 502 });
+      let providerMessage = "";
+      try {
+        const parsed = JSON.parse(errorBody);
+        providerMessage = parsed?.error?.message || parsed?.message || "";
+      } catch {
+        providerMessage = errorBody.slice(0, 240);
+      }
+      console.error("OpenAI API error:", response.status, errorBody.slice(0, 1000));
+      const publicMessage = response.status === 401
+        ? "OpenAI rejected the API key. Check that OPENAI_API_KEY is correct and active in Vercel."
+        : response.status === 429
+          ? "OpenAI rate limit or account quota reached. Check API billing and usage."
+          : providerMessage
+            ? `OpenAI error: ${providerMessage.slice(0, 220)}`
+            : "The assistant couldn't respond right now. Please try again.";
+      return NextResponse.json({ error: publicMessage }, { status: 502 });
     }
 
     let result = await response.json();
@@ -160,8 +174,16 @@ When useful, guide visitors to the relevant GitHub, live demo, LinkedIn, or resu
         signal: AbortSignal.timeout(25000),
       });
       if (!response.ok) {
-        console.error("OpenAI tool response error:", response.status, (await response.text()).slice(0, 500));
-        return NextResponse.json({ error: "The assistant couldn't complete that request. Please try again." }, { status: 502 });
+        const errorBody = await response.text();
+        let providerMessage = "";
+        try {
+          const parsed = JSON.parse(errorBody);
+          providerMessage = parsed?.error?.message || parsed?.message || "";
+        } catch {
+          providerMessage = errorBody.slice(0, 240);
+        }
+        console.error("OpenAI tool response error:", response.status, errorBody.slice(0, 1000));
+        return NextResponse.json({ error: providerMessage ? `OpenAI error: ${providerMessage.slice(0, 220)}` : "The assistant couldn't complete that request. Please try again." }, { status: 502 });
       }
       result = await response.json();
       toolRounds += 1;
