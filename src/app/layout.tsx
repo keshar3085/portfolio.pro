@@ -13,8 +13,9 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Full Stack Developer Portfolio",
-  description: "Premium personal portfolio for a full stack developer.",
+  title: "Keshar Sahu | Developer & Data Science Portfolio",
+  description:
+    "Explore Keshar Sahu's projects, experience, and skills in software development, data science, analytics, and AI/ML.",
 };
 
 export default function RootLayout({
