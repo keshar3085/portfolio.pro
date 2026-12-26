@@ -591,33 +591,7 @@ export default function Home() {
                         PROJECT {String(index + 1).padStart(2, "0")}
                       </span>
                     </div>
-                    {project.title.toLowerCase().includes("cybersail") && (
-                      <div className="grid grid-cols-3 gap-2 border-t border-[#30363d] bg-[#0d1117] p-3">
-                        {[
-                          { src: "/public/images/projects/cybersail-analytics.webp", label: "Analytics" },
-                          { src: "/public/images/projects/cybersail-attempt-analysis.webp", label: "Login analysis" },
-                          { src: "/public/images/projects/cybersail-insights.webp", label: "Key insights" },
-                        ].map((shot) => (
-                          <a
-                            key={shot.src}
-                            href={shot.src}
-                            target="_blank"
-                            rel="noreferrer"
-                            aria-label={`Open CyberSail ${shot.label} screenshot`}
-                            className="group/shot overflow-hidden rounded-lg border border-[#30363d] bg-[#161b22] transition-colors hover:border-[#58a6ff]/70"
-                          >
-                            <Image
-                              src={shot.src}
-                              alt={`CyberSail ${shot.label} screenshot`}
-                              width={240}
-                              height={150}
-                              className="aspect-[8/5] w-full object-cover transition-transform duration-300 group-hover/shot:scale-105"
-                            />
-                            <span className="block truncate px-2 py-1.5 text-center text-[10px] text-[#9da7b3]">{shot.label}</span>
-                          </a>
-                        ))}
-                      </div>
-                    )}
+}
                   </div>
                   <div className="flex flex-col gap-4 p-6 sm:p-7">
                     <div className="flex flex-wrap items-center justify-between gap-2">
