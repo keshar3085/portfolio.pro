@@ -8,6 +8,7 @@ import { Briefcase, Code2, ExternalLink, Link2, Mail, Phone, Trophy, Menu, X } f
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { portfolioData } from "@/data/portfolio";
+import PortfolioAssistant from "@/components/portfolio-assistant";
 
 const navItems = ["About", "Skills", "Experience", "Projects", "Achievements", "Contact"];
 
@@ -726,6 +727,8 @@ export default function Home() {
           </div>
         </Section>
       </main>
+
+      <PortfolioAssistant />
 
       {selectedImage && (
         <div
