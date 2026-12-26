@@ -263,12 +263,12 @@ export default function Home() {
       <div className="space-y-3">
         <motion.p variants={fadeUp} className="font-mono text-xs font-medium uppercase tracking-[0.25em] text-[#58a6ff]">
           CSE (Data Science) Student
-        </p>
+        </motion.p>
 
         <motion.h1 variants={fadeUp} className="font-mono text-4xl font-bold tracking-tight text-[#e6edf3] sm:text-5xl lg:text-6xl">
           {data.name || "Keshar Sahu"}
           <span className="mt-2 block h-1.5 w-20 rounded-full bg-gradient-to-r from-[#58a6ff] to-[#2f81f7]" />
-        </h1>
+        </motion.h1>
 
         <p className="max-w-2xl text-lg font-medium leading-relaxed text-[#c9d1d9] sm:text-xl">
           Python <span className="text-[#58a6ff]">·</span> Data Analytics <span className="text-[#58a6ff]">·</span> AI/ML <span className="text-[#58a6ff]">·</span> Full Stack Development
