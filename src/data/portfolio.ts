@@ -12,6 +12,7 @@ export type ProjectItem = {
   tech: string[];
   github?: string;
   live?: string;
+  images?: string[];
 };
 
 export type EducationItem = {
@@ -189,6 +190,12 @@ export const portfolioData: PortfolioData = {
       ],
       github: "https://github.com/keshar3085/cybersecurity-dashboard",
       live: "https://cybersecurity-dashboard-hgshdycydfye2gfipclbby.streamlit.app/",
+      images: [
+        "/cybersail-new-screenshots/cybersail-overview.webp",
+        "/cybersail-new-screenshots/cybersail-visualizations.webp",
+        "/cybersail-new-screenshots/cybersail-attempt-analysis.webp",
+        "/cybersail-new-screenshots/cybersail-insights.webp",
+      ],
     },
 
     {
