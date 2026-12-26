@@ -607,7 +607,6 @@ export default function Home() {
                         PROJECT {String(index + 1).padStart(2, "0")}
                       </span>
                     </div>
-}
                   </div>
                   <div className="flex flex-col gap-4 p-6 sm:p-7">
                     <div className="flex flex-wrap items-center justify-between gap-2">
