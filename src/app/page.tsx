@@ -241,7 +241,7 @@ export default function Home() {
   initial="hidden"
   animate="show"
   variants={container}
-  className="section-anchor relative mt-8 overflow-hidden rounded-3xl border border-[#30363d] bg-gradient-to-br from-[#161b22] via-[#0d1117] to-[#161b22] p-7 shadow-2xl sm:p-10 lg:p-12"
+  className="section-anchor relative mt-6 overflow-hidden rounded-3xl border border-[#30363d] bg-gradient-to-br from-[#161b22] via-[#0d1117] to-[#161b22] p-6 shadow-2xl sm:mt-8 sm:p-10 lg:p-12"
 >
   {/* Subtle background glow */}
   <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#58a6ff]/10 blur-3xl" />
@@ -266,14 +266,15 @@ export default function Home() {
 
         <h1 className="font-mono text-4xl font-bold tracking-tight text-[#e6edf3] sm:text-5xl lg:text-6xl">
           {data.name || "Keshar Sahu"}
+          <span className="mt-2 block h-1.5 w-20 rounded-full bg-gradient-to-r from-[#58a6ff] to-[#2f81f7]" />
         </h1>
 
-        <p className="max-w-2xl text-lg font-medium text-[#c9d1d9] sm:text-xl">
-          Python • Data Analytics • AI/ML • Full Stack Development
+        <p className="max-w-2xl text-lg font-medium leading-relaxed text-[#c9d1d9] sm:text-xl">
+          Python <span className="text-[#58a6ff]">·</span> Data Analytics <span className="text-[#58a6ff]">·</span> AI/ML <span className="text-[#58a6ff]">·</span> Full Stack Development
         </p>
       </div>
 
-      <p className="max-w-2xl text-sm leading-7 text-[#9da7b3] sm:text-base">
+      <p className="max-w-2xl border-l-2 border-[#58a6ff]/60 pl-4 text-sm leading-7 text-[#9da7b3] sm:text-base">
         {data.intro}
       </p>
 
@@ -341,9 +342,9 @@ export default function Home() {
         {stats.map((s) => (
           <div
             key={s.title}
-            className="rounded-xl border border-[#30363d] bg-[#0d1117]/80 px-4 py-3 transition-all duration-300 hover:-translate-y-1 hover:border-[#58a6ff]/50"
+            className="rounded-xl border border-[#30363d] bg-[#0d1117]/80 px-4 py-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#58a6ff]/50"
           >
-            <p className="font-mono text-xl font-semibold text-[#e6edf3]">
+            <p className="font-mono text-2xl font-semibold text-[#e6edf3]">
               {s.value}
             </p>
 
