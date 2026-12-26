@@ -65,7 +65,7 @@ export const portfolioData: PortfolioData = {
     "B.Tech CSE (Data Science) student skilled in Python, SQL, data analysis, machine learning, and full-stack development. Hands-on experience through internships, vocational training, and projects in cybersecurity and data visualization.",
 
   about:
-    "Undergraduate student at Shri Shankaracharya Technical Campus with practical experience in Python, data analysis, cybersecurity log analysis, and full-stack development. Certified vocational trainee at Bhilai Steel Plant (SAIL) with project experience in building data-driven cybersecurity solutions. Also completed a Full Stack Web Development internship and the Lenovo LEAP NextGen Scholar Program.",
+    "Undergraduate student at Shri Shankaracharya Technical Campus with practical experience in Python, data analysis, cybersecurity log analysis, and full-stack development. Certified vocational trainee at Bhilai Steel Plant (SAIL) with project experience in building data-driven cybersecurity solutions. Also completed a Full Stack Web Development internship and the Lenovo LEAP NextGen Scholar Program. I am also exploring prompt engineering—designing, testing, and refining prompts to get more useful results from generative AI tools.",
 
   location: "Bhilai, Chhattisgarh",
 
@@ -74,6 +74,8 @@ export const portfolioData: PortfolioData = {
   phone: "+91 8224824953",
 
   resumeUrl: "/keshar_resume.pdf",
+
+  profileImage: "/images/keshar-profile.webp",
 
   codingProfiles: {
     github: "https://github.com/keshar3085",
@@ -113,6 +115,8 @@ export const portfolioData: PortfolioData = {
         "Machine Learning",
         "Cybersecurity",
         "Full-Stack Development",
+        "Prompt Engineering",
+        "Generative AI",
       ],
     },
   ],
