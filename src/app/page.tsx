@@ -3,14 +3,14 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Briefcase, Code2, Cpu, Database, ExternalLink, Link2, Mail, Monitor, Phone, Terminal, Trophy, Wrench, Menu, X } from "lucide-react";
+import { Briefcase, Code2, Cpu, Database, ExternalLink, Link2, Mail, Monitor, Phone, Terminal, Trophy, Wrench, Menu, X, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { portfolioData } from "@/data/portfolio";
 import PortfolioAssistant from "@/components/portfolio-assistant";
 
-const navItems = ["About", "Skills", "Experience", "Projects", "Achievements", "Contact"];
+const navItems = ["About", "Skills", "Experience", "Work", "CampusGPT", "AI Resume Screening", "Achievements", "Contact"];
 
 const fadeUp = {
   hidden: { opacity: 0, y: 16 },
@@ -49,6 +49,7 @@ export default function Home() {
   const [activeSection, setActiveSection] = useState("top");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedImage, setSelectedImage] = useState<{ src: string; alt: string } | null>(null);
+  const [projectImageIndexes, setProjectImageIndexes] = useState<Record<string, number>>({});
 
   useEffect(() => {
     setT(Date.now().toString());
@@ -295,7 +296,7 @@ export default function Home() {
         </motion.h1>
 
         <p className="max-w-2xl text-lg font-medium leading-relaxed text-[#c9d1d9] sm:text-xl">
-          Python <span className="text-[#58a6ff]">·</span> Data Analytics <span className="text-[#58a6ff]">·</span> AI/ML <span className="text-[#58a6ff]">·</span> Generative AI
+          Python <span className="text-[#58a6ff]">·</span> AI/ML <span className="text-[#58a6ff]">·</span> Generative AI
         </p>
       </div>
 
@@ -551,7 +552,7 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section id="projects" title="Selected Work">
+        <Section id="work" title="Work">
           <div className="space-y-5">
             {data.projects.map((project, index) => (
               <Card
@@ -562,27 +563,31 @@ export default function Home() {
                   <div className="relative flex min-h-56 flex-col overflow-hidden border-b border-[#30363d] bg-[#0d1117] md:min-h-full md:border-b-0 md:border-r">
                     <div className="relative min-h-56 flex-1 overflow-hidden">
                       {project.images?.length ? (
-                        <div className="grid h-full min-h-56 grid-cols-2 grid-rows-2 gap-1.5 bg-[#0d1117] p-1.5">
-                          {project.images.slice(0, 4).map((src, imageIndex) => (
-                            <button
-                              key={src}
-                              type="button"
-                              onClick={() => setSelectedImage({ src, alt: `${project.title} screenshot ${imageIndex + 1}` })}
-                              aria-label={`View ${project.title} screenshot ${imageIndex + 1} larger`}
-                              className="group/image relative min-h-28 overflow-hidden rounded-md border border-[#30363d] bg-[#161b22] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#58a6ff]"
-                            >
-                              <Image
-                                src={src}
-                                alt={`${project.title} screenshot ${imageIndex + 1}`}
-                                fill
-                                sizes="(max-width: 768px) 50vw, 25vw"
-                                className="object-cover transition-transform duration-300 group-hover/image:scale-105"
-                              />
-                              <span className="absolute inset-0 flex items-center justify-center bg-black/0 text-xs font-medium text-white opacity-0 transition group-hover/image:bg-black/35 group-hover/image:opacity-100">
-                                Click to preview
-                              </span>
-                            </button>
-                          ))}
+                        <div className="relative flex min-h-56 flex-1 flex-col bg-[#080d14] p-3">
+                          <button
+                            type="button"
+                            onClick={() => setSelectedImage({ src: project.images![projectImageIndexes[project.title] ?? 0], alt: `${project.title} screenshot` })}
+                            aria-label={`Expand ${project.title} screenshot`}
+                            className="group/preview relative min-h-56 flex-1 overflow-hidden rounded-xl border border-[#30363d] bg-[#111820] text-left"
+                          >
+                            <Image
+                              src={project.images[projectImageIndexes[project.title] ?? 0]}
+                              alt={`${project.title} screenshot ${(projectImageIndexes[project.title] ?? 0) + 1}`}
+                              fill
+                              priority={index === 0}
+                              sizes="(max-width: 768px) 100vw, 45vw"
+                              className="object-contain p-1 transition-transform duration-300 group-hover/preview:scale-[1.02]"
+                            />
+                            <span className="absolute bottom-3 right-3 rounded-md border border-white/15 bg-black/65 px-2.5 py-1 text-[10px] text-white">Click to enlarge</span>
+                          </button>
+                          <div className="mt-3 flex items-center justify-between gap-3">
+                            <button type="button" onClick={() => setProjectImageIndexes(current => ({ ...current, [project.title]: ((current[project.title] ?? 0) - 1 + project.images!.length) % project.images!.length }))} aria-label="Previous screenshot" className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#30363d] bg-[#161b22] text-[#c9d1d9] transition hover:border-[#58a6ff] hover:text-white"><ChevronLeft className="h-4 w-4" /></button>
+                            <div className="flex items-center gap-2">
+                              {project.images.map((src, imageIndex) => <button key={src} type="button" onClick={() => setProjectImageIndexes(current => ({ ...current, [project.title]: imageIndex }))} aria-label={`Show screenshot ${imageIndex + 1}`} className={`h-1.5 rounded-full transition-all ${(projectImageIndexes[project.title] ?? 0) === imageIndex ? "w-6 bg-[#58a6ff]" : "w-1.5 bg-[#526171] hover:bg-[#9da7b3]"}`} />)}
+                            </div>
+                            <span className="font-mono text-[10px] text-[#8b949e]">{(projectImageIndexes[project.title] ?? 0) + 1} / {project.images.length}</span>
+                            <button type="button" onClick={() => setProjectImageIndexes(current => ({ ...current, [project.title]: ((current[project.title] ?? 0) + 1) % project.images!.length }))} aria-label="Next screenshot" className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#30363d] bg-[#161b22] text-[#c9d1d9] transition hover:border-[#58a6ff] hover:text-white"><ChevronRight className="h-4 w-4" /></button>
+                          </div>
                         </div>
                       ) : (
                         <div className="flex h-full min-h-56 flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#161b22] to-[#0d1117] text-[#8b949e]">
@@ -646,6 +651,46 @@ export default function Home() {
             ))}
           </div>
         </Section>
+
+      <Section id="campusgpt" title="CampusGPT">
+        <Card className="overflow-hidden border-[#30363d] bg-[#111820] p-0">
+          <div className="grid lg:grid-cols-[0.85fr_1.15fr]">
+            <div className="relative flex min-h-64 flex-col justify-between overflow-hidden border-b border-[#30363d] bg-gradient-to-br from-[#14263a] via-[#0d1724] to-[#0d1117] p-7 lg:border-b-0 lg:border-r">
+              <div className="absolute -right-12 -top-12 h-48 w-48 rounded-full bg-[#58a6ff]/10 blur-3xl" />
+              <div className="relative flex items-center gap-3"><span className="rounded-xl border border-[#38516c] bg-[#17283b] p-3 text-[#79b8ff]"><Sparkles className="h-6 w-6" /></span><span className="font-mono text-xs uppercase tracking-[0.18em] text-[#79b8ff]">AI-powered campus assistant</span></div>
+              <div className="relative mt-10"><p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#718096]">Project spotlight</p><h3 className="mt-2 text-3xl font-semibold text-[#e6edf3]">Campus<span className="text-[#58a6ff]">GPT</span></h3><p className="mt-2 text-sm leading-6 text-[#9da7b3]">Ask questions. Retrieve answers. Explore campus documents.</p></div>
+              <span className="relative mt-8 w-fit rounded-full border border-amber-400/25 bg-amber-400/10 px-3 py-1.5 text-[10px] font-medium text-amber-300">In progress</span>
+            </div>
+            <div className="flex flex-col p-6 sm:p-8">
+              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#58a6ff]">Retrieval-Augmented Generation</p>
+              <h3 className="mt-3 text-2xl font-semibold text-[#e6edf3]">A document-aware campus chatbot</h3>
+              <p className="mt-3 text-sm leading-7 text-[#b1bac4]">Building a chatbot that can answer campus-related questions using uploaded documents and retrieval-augmented generation. The pipeline brings together document processing, semantic search and an LLM response layer.</p>
+              <div className="mt-5 flex flex-wrap gap-2">{["Python","Streamlit","Groq / Llama","LangChain","FAISS","Sentence Transformers","PyMuPDF","Tesseract OCR","RAG"].map(x=><span key={x} className="rounded-md border border-[#30363d] bg-[#0d1117] px-2.5 py-1.5 text-[11px] text-[#c9d1d9]">{x}</span>)}</div>
+              <p className="mt-auto border-t border-[#30363d] pt-5 text-xs leading-6 text-[#8290a0]">Currently being developed — features and implementation are still evolving.</p>
+            </div>
+          </div>
+        </Card>
+      </Section>
+
+      <Section id="ai-resume-screening" title="AI Resume Screening">
+        <Card className="overflow-hidden border-[#30363d] bg-[#111820] p-0">
+          <div className="grid lg:grid-cols-[0.85fr_1.15fr]">
+            <div className="relative flex min-h-64 flex-col justify-between overflow-hidden border-b border-[#30363d] bg-gradient-to-br from-[#202039] via-[#15172a] to-[#0d1117] p-7 lg:border-b-0 lg:border-r">
+              <div className="absolute -right-12 -top-12 h-48 w-48 rounded-full bg-violet-400/10 blur-3xl" />
+              <div className="relative flex items-center gap-3"><span className="rounded-xl border border-violet-300/20 bg-violet-300/10 p-3 text-violet-200"><Briefcase className="h-6 w-6" /></span><span className="font-mono text-xs uppercase tracking-[0.18em] text-violet-200">Intelligent recruitment concept</span></div>
+              <div className="relative mt-10"><p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#718096]">Upcoming project</p><h3 className="mt-2 text-3xl font-semibold text-[#e6edf3]">AI Resume <span className="text-violet-300">Screening</span></h3><p className="mt-2 text-sm leading-6 text-[#9da7b3]">Exploring smarter resume understanding with NLP.</p></div>
+              <span className="relative mt-8 w-fit rounded-full border border-violet-300/20 bg-violet-300/10 px-3 py-1.5 text-[10px] font-medium text-violet-200">Planned · BERT</span>
+            </div>
+            <div className="flex flex-col p-6 sm:p-8">
+              <p className="font-mono text-xs uppercase tracking-[0.16em] text-violet-300">NLP · Transformers</p>
+              <h3 className="mt-3 text-2xl font-semibold text-[#e6edf3]">Resume understanding and candidate matching</h3>
+              <p className="mt-3 text-sm leading-7 text-[#b1bac4]">An upcoming project idea to explore how BERT-based language understanding can help analyse resume content and compare it with role requirements. The implementation is planned, not yet completed.</p>
+              <div className="mt-5 flex flex-wrap gap-2">{["Python","BERT","Transformers","Hugging Face","NLP","Text Classification"].map(x=><span key={x} className="rounded-md border border-[#30363d] bg-[#0d1117] px-2.5 py-1.5 text-[11px] text-[#c9d1d9]">{x}</span>)}</div>
+              <p className="mt-auto border-t border-[#30363d] pt-5 text-xs leading-6 text-[#8290a0]">Planned concept — BERT and Transformers are currently in the learning stage.</p>
+            </div>
+          </div>
+        </Card>
+      </Section>
 
       <Section id="coding-dashboard" title="Coding Dashboard">
         <div className="space-y-4">
