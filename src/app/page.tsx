@@ -307,7 +307,7 @@ export default function Home() {
       {/* BUTTONS */}
       <div className="flex flex-wrap gap-3 pt-2">
 
-        <a href="#projects">
+        <a href="#work">
           <Button size="lg" className="gap-2">
             View Projects
           </Button>
