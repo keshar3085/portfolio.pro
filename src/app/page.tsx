@@ -239,150 +239,40 @@ export default function Home() {
   )}
 </header>
       <main className="portfolio-main mx-auto w-full max-w-7xl px-4 pb-24 pt-8 sm:px-8 lg:pt-12">
-<motion.section
-  id="top"
-  initial="hidden"
-  animate="show"
-  variants={container}
-  className="portfolio-hero section-anchor relative mt-6 overflow-hidden rounded-[2rem] border border-[#30363d] bg-gradient-to-br from-[#151f2c] via-[#0d1117] to-[#111923] p-6 shadow-2xl sm:mt-8 sm:p-10 lg:p-12"
->
-  {/* Subtle background glow */}
-  <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#58a6ff]/10 blur-3xl" />
-  <div className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-[#58a6ff]/5 blur-3xl" />
-
-  <div className="relative grid items-center gap-10 lg:grid-cols-[minmax(280px,0.85fr)_minmax(0,1.15fr)]">
-
-    {/* PROFILE PHOTO — LEFT COLUMN */}
-    <motion.div
-      variants={fadeUp}
-      className="relative order-1 flex items-center justify-center py-6 lg:col-start-1 lg:row-start-1 lg:py-0"
-    >
-      {data.profileImage ? (
-        <div className="rounded-full">
-          <Image
-            src={data.profileImage}
-            alt={data.name || "Profile"}
-            width={420}
-            height={420}
-            priority
-            className="h-72 w-72 rounded-full object-cover object-[center_35%] transition-transform duration-500 hover:scale-[1.03] sm:h-80 sm:w-80 lg:h-[22rem] lg:w-[22rem]"
-          />
-        </div>
-      ) : (
-        <div className="flex h-72 w-72 items-center justify-center rounded-full bg-[#0d1117] font-mono text-5xl font-semibold text-[#e6edf3]">
-          {initials(data.name || "KS")}
-        </div>
-      )}
+<motion.section id="top" initial="hidden" animate="show" variants={container} className="portfolio-hero section-anchor relative mt-6 overflow-hidden rounded-[2rem] border border-[#30363d] p-6 shadow-2xl sm:mt-8 sm:p-10 lg:p-14">
+  <div className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full bg-[#58a6ff]/15 blur-3xl" />
+  <div className="pointer-events-none absolute bottom-0 left-1/3 h-56 w-56 rounded-full bg-violet-500/[0.08] blur-3xl" />
+  <div className="relative grid items-center gap-10 lg:grid-cols-[1.12fr_0.88fr] lg:gap-14">
+    <motion.div variants={fadeUp} className="order-2 space-y-7 lg:order-1">
+      <div className="flex flex-wrap items-center gap-3">
+        <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/[0.07] px-3 py-1.5 text-xs font-medium text-emerald-300"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />Open to opportunities</span>
+        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8193a8]">Portfolio · 2026</span>
+      </div>
+      <div className="space-y-4">
+        <p className="font-mono text-xs font-semibold uppercase tracking-[0.24em] text-[#79b8ff]">Hello, I’m</p>
+        <motion.h1 variants={fadeUp} className="text-5xl font-bold tracking-[-0.065em] text-[#f0f6fc] sm:text-6xl lg:text-7xl">{data.name || "Keshar Sahu"}<span className="text-[#78b7ff]">.</span></motion.h1>
+        <h2 className="max-w-2xl text-2xl font-semibold leading-tight tracking-[-0.04em] text-[#c9d8e8] sm:text-3xl">Turning ideas into <span className="text-[#79b8ff]">intelligent experiences.</span></h2>
+        <p className="max-w-xl text-sm leading-8 text-[#aab8c8] sm:text-base">I’m a Computer Science (Data Science) student passionate about building useful technology. I work across Python, data science and AI — bringing ideas to life through hands-on projects, from cybersecurity analytics to deep learning and intelligent document-based applications.</p>
+      </div>
+      <div className="flex flex-wrap gap-3 pt-1">
+        <a href="#projects"><Button size="lg" className="gap-2 px-6">Explore my work <ExternalLink className="h-4 w-4" /></Button></a>
+        <a href={data.resumeUrl || "#"} target="_blank" rel="noreferrer"><Button size="lg" variant="ghost" className="border border-[#40536a] bg-white/[0.025] px-6 hover:bg-white/[0.07]">View resume <ExternalLink className="h-4 w-4" /></Button></a>
+      </div>
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/10 pt-5 text-xs text-[#9aaabd]">
+        {data.codingProfiles.github && <a href={data.codingProfiles.github} target="_blank" rel="noreferrer" className="transition-colors hover:text-white">GitHub ↗</a>}
+        {data.codingProfiles.linkedin && <a href={data.codingProfiles.linkedin} target="_blank" rel="noreferrer" className="transition-colors hover:text-white">LinkedIn ↗</a>}
+        {data.codingProfiles.leetcode && <a href={data.codingProfiles.leetcode} target="_blank" rel="noreferrer" className="transition-colors hover:text-white">LeetCode ↗</a>}
+      </div>
     </motion.div>
-
-    {/* INTRODUCTION AND DESCRIPTION — RIGHT COLUMN */}
-    <motion.div variants={fadeUp} className="order-2 space-y-6 lg:col-start-2 lg:row-start-1">
-
-      <div className="inline-flex items-center gap-2 rounded-full border border-[#30363d] bg-[#0d1117] px-3 py-1.5">
-        <span className="h-2 w-2 rounded-full bg-emerald-400" />
-        <span className="font-mono text-xs text-[#9da7b3]">
-          Open to opportunities
-        </span>
+    <motion.div variants={fadeUp} className="relative order-1 mx-auto flex w-full max-w-md items-center justify-center py-4 lg:order-2">
+      <div className="absolute inset-4 rotate-6 rounded-[2.5rem] border border-[#79b8ff]/20" />
+      <div className="absolute inset-4 -rotate-6 rounded-[2.5rem] border border-violet-300/10" />
+      <div className="relative w-full max-w-[340px] overflow-hidden rounded-[2rem] border border-[#8fc7ff]/30 bg-gradient-to-br from-[#263c55] via-[#111d2b] to-[#0a111a] p-2 shadow-[0_30px_90px_rgba(0,0,0,.5)]">
+        {data.profileImage ? <Image src={data.profileImage} alt={data.name || "Profile"} width={680} height={760} priority className="aspect-[4/4.7] w-full rounded-[1.55rem] object-cover object-[center_35%]" /> : <div className="flex aspect-[4/4.7] items-center justify-center rounded-[1.55rem] bg-[#111d2b] text-6xl font-bold text-white">{initials(data.name || "KS")}</div>}
+        <div className="absolute bottom-5 left-5 right-5 rounded-2xl border border-white/10 bg-[#08111d]/85 px-4 py-3 backdrop-blur-xl"><p className="text-sm font-semibold text-white">{data.name || "Keshar Sahu"}</p><p className="mt-0.5 text-xs text-[#a8bfd8]">CSE · Data Science</p></div>
       </div>
-
-      <div className="space-y-3">
-        <motion.p variants={fadeUp} className="font-mono text-xs font-medium uppercase tracking-[0.25em] text-[#58a6ff]">
-          CSE (Data Science) Student
-        </motion.p>
-
-        <motion.h1 variants={fadeUp} className="font-mono text-4xl font-bold tracking-tight text-[#e6edf3] sm:text-5xl lg:text-6xl">
-          {data.name || "Keshar Sahu"}
-          <span className="mt-2 block h-1.5 w-20 rounded-full bg-gradient-to-r from-[#58a6ff] to-[#2f81f7]" />
-        </motion.h1>
-
-        <p className="max-w-2xl text-lg font-medium leading-relaxed text-[#c9d1d9] sm:text-xl">
-          Python <span className="text-[#58a6ff]">·</span> AI/ML <span className="text-[#58a6ff]">·</span> Generative AI
-        </p>
-      </div>
-
-      <p className="max-w-2xl border-l-2 border-[#58a6ff]/60 pl-4 text-sm leading-7 text-[#9da7b3] sm:text-base">
-        {data.intro}
-      </p>
-
-      {/* BUTTONS */}
-      <div className="flex flex-wrap gap-3 pt-2">
-
-        <a href="#projects">
-          <Button size="lg" className="gap-2">
-            View Projects
-          </Button>
-        </a>
-
-        <a
-          href={data.resumeUrl || "#"}
-          target="_blank"
-          rel="noreferrer"
-        >
-          <Button size="lg" variant="ghost" className="border border-[#30363d]">
-            Download Resume
-          </Button>
-        </a>
-
-      </div>
-
-      {/* SOCIAL LINKS */}
-      <div className="flex flex-wrap items-center gap-5 pt-1 text-sm">
-
-        {data.codingProfiles.github && (
-          <a
-            href={data.codingProfiles.github}
-            target="_blank"
-            rel="noreferrer"
-            className="text-[#9da7b3] transition-colors hover:text-[#e6edf3]"
-          >
-            GitHub ↗
-          </a>
-        )}
-
-        {data.codingProfiles.linkedin && (
-          <a
-            href={data.codingProfiles.linkedin}
-            target="_blank"
-            rel="noreferrer"
-            className="text-[#9da7b3] transition-colors hover:text-[#e6edf3]"
-          >
-            LinkedIn ↗
-          </a>
-        )}
-
-        {data.codingProfiles.leetcode && (
-          <a
-            href={data.codingProfiles.leetcode}
-            target="_blank"
-            rel="noreferrer"
-            className="text-[#9da7b3] transition-colors hover:text-[#e6edf3]"
-          >
-            LeetCode ↗
-          </a>
-        )}
-
-      </div>
-
-      {/* STATS */}
-      <div className="grid grid-cols-2 gap-3 pt-3 sm:grid-cols-4">
-        {stats.map((s) => (
-          <div
-            key={s.title}
-            className="rounded-xl border border-[#30363d] bg-[#0d1117]/80 px-4 py-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#58a6ff]/50"
-          >
-            <p className="font-mono text-2xl font-semibold text-[#e6edf3]">
-              {s.value}
-            </p>
-
-            <p className="mt-1 text-xs text-[#8b949e]">
-              {s.title}
-            </p>
-          </div>
-        ))}
-      </div>
-
+      <div className="absolute -bottom-1 -right-1 rounded-xl border border-[#42617f] bg-[#142438] px-4 py-3 shadow-xl"><p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#8fa8c2]">Focus areas</p><p className="mt-1 text-xs font-semibold text-[#e6edf3]">Python · AI · Data</p></div>
     </motion.div>
-
   </div>
 </motion.section>
 
