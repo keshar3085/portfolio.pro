@@ -62,10 +62,10 @@ export const portfolioData: PortfolioData = {
   role: "B.Tech CSE (Data Science) Student | Aspiring Data Analyst",
 
   intro:
-    "I’m a CSE (Data Science) student who enjoys building practical applications with Python, data analytics and AI. I’ve explored cybersecurity dashboards, deep learning, intelligent document systems and web-based solutions through hands-on projects.",
+    "I’m a CSE (Data Science) student who enjoys building practical applications with Python and AI. I’ve explored cybersecurity dashboards, deep learning, intelligent document systems and web-based solutions through hands-on projects.",
 
   about:
-    "I’m a Computer Science and Engineering (Data Science) student who loves turning ideas into useful technology. I’ve explored Python development, data analytics, cybersecurity, machine learning, deep learning and Generative AI through hands-on projects. I enjoy experimenting with new tools, solving problems and building applications that make complex tasks simpler.",
+    "I’m a Computer Science and Engineering (Data Science) student who loves turning ideas into useful technology. I’ve explored Python development, cybersecurity, machine learning, deep learning and Generative AI through hands-on projects. I enjoy experimenting with new tools, solving problems and building applications that make complex tasks simpler.",
 
   location: "Bhilai, Chhattisgarh",
 
@@ -90,19 +90,19 @@ export const portfolioData: PortfolioData = {
     },
     {
       title: "Frontend",
-      skills: ["HTML", "CSS", "JavaScript"],
+      skills: ["HTML", "CSS", "JavaScript", "Responsive Web Development"],
     },
     {
       title: "Backend",
-      skills: ["Python", "Streamlit"],
+      skills: ["Python", "Streamlit", "REST APIs"],
     },
     {
       title: "Databases",
-      skills: ["MongoDB", "SQL"],
+      skills: ["MongoDB", "SQL", "Database Management"],
     },
     {
       title: "Tools",
-      skills: ["Git", "GitHub", "VS Code"],
+      skills: ["Git", "GitHub", "VS Code", "Vercel"],
     },
     {
       title: "Technologies",
@@ -110,13 +110,23 @@ export const portfolioData: PortfolioData = {
         "Pandas",
         "NumPy",
         "Plotly",
-        "Data Analysis",
-        "Data Visualization",
         "Machine Learning",
+        "Deep Learning",
+        "GAN",
+        "SRGAN",
+        "Image Processing",
         "Cybersecurity",
-        "Full-Stack Development",
-        "Prompt Engineering",
         "Generative AI",
+        "LLMs",
+        "RAG",
+        "LangChain",
+        "FAISS",
+        "Hugging Face",
+        "NLP",
+        "OCR",
+        "Prompt Engineering",
+        "BERT (Currently Learning)",
+        "Transformers (Currently Learning)",
       ],
     },
   ],
