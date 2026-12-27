@@ -10,7 +10,7 @@ import { Card } from "@/components/ui/card";
 import { portfolioData } from "@/data/portfolio";
 import PortfolioAssistant from "@/components/portfolio-assistant";
 
-const navItems = ["About", "Skills", "Experience", "Work", "Achievements", "Contact"];
+const navItems = ["About", "Skills", "Experience", "Projects", "Achievements", "Contact"];
 
 const fadeUp = {
   hidden: { opacity: 0, y: 16 },
@@ -307,7 +307,7 @@ export default function Home() {
       {/* BUTTONS */}
       <div className="flex flex-wrap gap-3 pt-2">
 
-        <a href="#work">
+        <a href="#projects">
           <Button size="lg" className="gap-2">
             View Projects
           </Button>
@@ -552,7 +552,7 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section id="work" title="Work">
+        <Section id="projects" title="Projects">
           <div className="space-y-6">
             {data.projects.map((project, index) => (
               <Card key={project.title} className="group overflow-hidden border-[#30363d] bg-[#111820] p-0 transition-all duration-300 hover:border-[#58a6ff]/50">
