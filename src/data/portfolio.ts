@@ -92,7 +92,7 @@ export const portfolioData: PortfolioData = {
     },
     {
       title: "Frontend",
-      skills: ["HTML", "CSS", "JavaScript", "Responsive Web Development"],
+      skills: ["HTML", "CSS", "JavaScript"],
     },
     {
       title: "Backend",
@@ -100,7 +100,7 @@ export const portfolioData: PortfolioData = {
     },
     {
       title: "Databases",
-      skills: ["MongoDB", "SQL", "Database Management"],
+      skills: ["MongoDB", "SQL"],
     },
     {
       title: "Data Science",
