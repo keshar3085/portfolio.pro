@@ -158,8 +158,8 @@ export const portfolioData: PortfolioData = {
     },
 
     {
-      company: "AI Resume Screening",
-      role: "Personal Project (In Planning)",
+      company: "AI Resume Screening System",
+      role: "AI/ML Project",
       duration: "Upcoming",
       responsibilities: [
         "Planning an NLP-based resume screening system to explore how BERT can understand resume content and compare it with job requirements.",
