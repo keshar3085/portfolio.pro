@@ -158,6 +158,16 @@ export const portfolioData: PortfolioData = {
     },
 
     {
+      company: "AI Resume Screening",
+      role: "Personal Project (In Planning)",
+      duration: "Upcoming",
+      responsibilities: [
+        "Planning an NLP-based resume screening system to explore how BERT can understand resume content and compare it with job requirements.",
+        "Currently learning BERT and Transformer models before starting implementation.",
+      ],
+    },
+
+    {
       company: "Lenovo LEAP - NextGen Scholar Program",
       role: "Artificial Intelligence Learner",
       duration: "2025",
