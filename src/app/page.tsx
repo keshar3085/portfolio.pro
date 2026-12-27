@@ -295,7 +295,7 @@ export default function Home() {
         </motion.h1>
 
         <p className="max-w-2xl text-lg font-medium leading-relaxed text-[#c9d1d9] sm:text-xl">
-          Python <span className="text-[#58a6ff]">·</span> Data Analytics <span className="text-[#58a6ff]">·</span> AI/ML <span className="text-[#58a6ff]">·</span> Full Stack Development
+          Python <span className="text-[#58a6ff]">·</span> Data Analytics <span className="text-[#58a6ff]">·</span> AI/ML <span className="text-[#58a6ff]">·</span> Generative AI
         </p>
       </div>
 
