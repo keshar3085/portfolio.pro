@@ -404,21 +404,23 @@ export default function Home() {
 
           <div>
             <p className="text-sm font-semibold text-[#e6edf3]">
-              About Me
+              A little introduction
             </p>
             <p className="text-xs text-[#8b949e]">
-              Data Science • Development • Analytics
+              Curious mind • Creative builder • Lifelong learner
             </p>
           </div>
         </div>
 
+        <h3 className="mb-3 text-2xl font-semibold tracking-tight text-[#e6edf3] sm:text-3xl">
+          Hello, I’m <span className="text-[#58a6ff]">Keshar!</span>
+        </h3>
         <p className="max-w-2xl text-sm leading-8 text-[#b1bac4] sm:text-base">
-          {data.about ||
-            "About section resume se add karo, fake content nahi dikhayenge."}
+          {data.about}
         </p>
 
         <div className="mt-6 flex flex-wrap gap-2">
-          {["Python", "Data Analysis", "AI/ML", "Full Stack"].map((item) => (
+          {["Python", "Data Analytics", "Machine Learning", "Generative AI", "Problem Solving"].map((item) => (
             <span
               key={item}
               className="rounded-full border border-[#30363d] bg-[#0d1117] px-3 py-1.5 text-xs text-[#9da7b3] transition-colors hover:border-[#58a6ff]/50 hover:text-[#e6edf3]"
