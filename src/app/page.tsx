@@ -271,7 +271,7 @@ export default function Home() {
         {data.profileImage ? <Image src={data.profileImage} alt={data.name || "Profile"} width={680} height={760} priority className="aspect-[4/4.7] w-full rounded-[1.55rem] object-cover object-[center_35%]" /> : <div className="flex aspect-[4/4.7] items-center justify-center rounded-[1.55rem] bg-[#111d2b] text-6xl font-bold text-white">{initials(data.name || "KS")}</div>}
         <div className="absolute bottom-5 left-5 right-5 rounded-2xl border border-white/10 bg-[#08111d]/85 px-4 py-3 backdrop-blur-xl"><p className="text-sm font-semibold text-white">{data.name || "Keshar Sahu"}</p><p className="mt-0.5 text-xs text-[#a8bfd8]">CSE · Data Science</p></div>
       </div>
-      <div className="absolute -bottom-1 -right-1 rounded-xl border border-[#42617f] bg-[#142438] px-4 py-3 shadow-xl"><p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#8fa8c2]">Focus areas</p><p className="mt-1 text-xs font-semibold text-[#e6edf3]">Python · AI · Data</p></div>
+      <div className="absolute -bottom-1 -right-1 rounded-xl border border-[#42617f] bg-[#142438] px-4 py-3 shadow-xl"><p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#8fa8c2]">Focus areas</p><p className="mt-1 text-xs font-semibold text-[#e6edf3]">AI/ML · NLP · RAG</p></div>
     </motion.div>
   </div>
 </motion.section>
@@ -298,7 +298,7 @@ export default function Home() {
               A little introduction
             </p>
             <p className="text-xs text-[#8b949e]">
-              Curious mind • Creative builder • Lifelong learner
+              Curious by nature • Thoughtful problem-solver • Always learning
             </p>
           </div>
         </div>
@@ -311,7 +311,7 @@ export default function Home() {
         </p>
 
         <div className="mt-6 flex flex-wrap gap-2">
-          {["Python", "Machine Learning", "Deep Learning", "Generative AI", "Problem Solving"].map((item) => (
+          {["Python", "Data Science", "Machine Learning", "NLP & RAG", "Deep Learning"].map((item) => (
             <span
               key={item}
               className="rounded-full border border-[#30363d] bg-[#0d1117] px-3 py-1.5 text-xs text-[#9da7b3] transition-colors hover:border-[#58a6ff]/50 hover:text-[#e6edf3]"
