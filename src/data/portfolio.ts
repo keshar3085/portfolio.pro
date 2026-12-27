@@ -28,8 +28,10 @@ export type SkillGroup = {
     | "Frontend"
     | "Backend"
     | "Databases"
-    | "Tools"
-    | "Technologies";
+    | "Data Science"
+    | "AI & Deep Learning"
+    | "NLP & Generative AI"
+    | "Tools";
   skills: string[];
 };
 
@@ -101,33 +103,20 @@ export const portfolioData: PortfolioData = {
       skills: ["MongoDB", "SQL", "Database Management"],
     },
     {
-      title: "Tools",
-      skills: ["Git", "GitHub", "VS Code", "Vercel"],
+      title: "Data Science",
+      skills: ["Pandas", "NumPy", "Plotly", "Data Visualization"],
     },
     {
-      title: "Technologies",
-      skills: [
-        "Pandas",
-        "NumPy",
-        "Plotly",
-        "Machine Learning",
-        "Deep Learning",
-        "GAN",
-        "SRGAN",
-        "Image Processing",
-        "Cybersecurity",
-        "Generative AI",
-        "LLMs",
-        "RAG",
-        "LangChain",
-        "FAISS",
-        "Hugging Face",
-        "NLP",
-        "OCR",
-        "Prompt Engineering",
-        "BERT (Currently Learning)",
-        "Transformers (Currently Learning)",
-      ],
+      title: "AI & Deep Learning",
+      skills: ["Machine Learning", "Deep Learning", "GAN", "SRGAN", "Image Processing"],
+    },
+    {
+      title: "NLP & Generative AI",
+      skills: ["LLMs", "RAG", "LangChain", "FAISS", "Hugging Face", "NLP", "OCR", "Prompt Engineering", "BERT (Currently Learning)", "Transformers (Currently Learning)"],
+    },
+    {
+      title: "Tools",
+      skills: ["Git", "GitHub", "VS Code", "Vercel", "Cybersecurity"],
     },
   ],
 
