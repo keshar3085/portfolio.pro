@@ -61,10 +61,10 @@ export type PortfolioData = {
 export const portfolioData: PortfolioData = {
   name: "Keshar Sahu",
 
-  role: "B.Tech CSE (Data Science) Student | Aspiring Data Analyst",
+  role: "CSE (Data Science) | Python · AI/ML · Generative AI",
 
   intro:
-    "I’m a CSE (Data Science) student who enjoys building practical applications with Python and AI. I’ve explored cybersecurity dashboards, deep learning, intelligent document systems and web-based solutions through hands-on projects.",
+    "I’m a Computer Science (Data Science) student passionate about building useful technology. I work across Python, data science and AI — bringing ideas to life through hands-on projects, from cybersecurity analytics to deep learning and intelligent document-based applications.",
 
   about:
     "I’m a Computer Science and Engineering (Data Science) student who loves turning ideas into useful technology. I’ve explored Python development, cybersecurity, machine learning, deep learning and Generative AI through hands-on projects. I enjoy experimenting with new tools, solving problems and building applications that make complex tasks simpler.",
