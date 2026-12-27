@@ -67,7 +67,7 @@ export const portfolioData: PortfolioData = {
     "I’m a Computer Science (Data Science) student passionate about building useful technology. I work across Python, data science and AI — bringing ideas to life through hands-on projects, from cybersecurity analytics to deep learning and intelligent document-based applications.",
 
   about:
-    "I’m a Computer Science and Engineering (Data Science) student who loves turning ideas into useful technology. I’ve explored Python development, cybersecurity, machine learning, deep learning and Generative AI through hands-on projects. I enjoy experimenting with new tools, solving problems and building applications that make complex tasks simpler.",
+    "I’m naturally curious about how things work and how technology can make everyday tasks smarter. My journey in Data Science has given me the chance to explore everything from analysing patterns in data to building AI-powered applications. I enjoy learning by creating, figuring out solutions when things get challenging, and turning what I learn into projects with a real purpose. I value curiosity, consistency and the little improvements that make an idea better.",
 
   location: "Bhilai, Chhattisgarh",
 
