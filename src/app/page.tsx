@@ -107,7 +107,7 @@ export default function Home() {
   return (
     <>
       <header className="sticky top-0 z-50 w-full border-b border-[#30363d]/70 bg-[#0d1117]/85 backdrop-blur-xl">
-  <nav className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-3 sm:px-8">
+  <nav className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-4 sm:px-8">
 
     {/* Logo / Name */}
     <a
@@ -237,13 +237,13 @@ export default function Home() {
     </div>
   )}
 </header>
-      <main className="mx-auto w-full max-w-6xl px-4 pb-20 pt-8 sm:px-8">
+      <main className="portfolio-main mx-auto w-full max-w-7xl px-4 pb-24 pt-8 sm:px-8 lg:pt-12">
 <motion.section
   id="top"
   initial="hidden"
   animate="show"
   variants={container}
-  className="section-anchor relative mt-6 overflow-hidden rounded-3xl border border-[#30363d] bg-gradient-to-br from-[#161b22] via-[#0d1117] to-[#161b22] p-6 shadow-2xl sm:mt-8 sm:p-10 lg:p-12"
+  className="portfolio-hero section-anchor relative mt-6 overflow-hidden rounded-[2rem] border border-[#30363d] bg-gradient-to-br from-[#151f2c] via-[#0d1117] to-[#111923] p-6 shadow-2xl sm:mt-8 sm:p-10 lg:p-12"
 >
   {/* Subtle background glow */}
   <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#58a6ff]/10 blur-3xl" />
@@ -798,8 +798,8 @@ export default function Home() {
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <motion.section id={id} className="section-anchor mt-16" initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }} variants={container}>
-      <motion.div variants={fadeUp} className="mb-6 font-mono text-xs uppercase tracking-[0.16em] text-[#58a6ff]">
+    <motion.section id={id} className="portfolio-section section-anchor mt-20" initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }} variants={container}>
+      <motion.div variants={fadeUp} className="portfolio-section-heading mb-7 font-mono text-xs uppercase tracking-[0.2em] text-[#58a6ff]">
         {title}
       </motion.div>
       <motion.div variants={fadeUp}>{children}</motion.div>
