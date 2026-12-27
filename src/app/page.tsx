@@ -514,44 +514,7 @@ export default function Home() {
           </div>
         </Section>
 
-      <Section id="coding-dashboard" title="Coding Dashboard">
-        <div className="space-y-4">
-          <Card className="bg-[#0d1117] border border-[#30363d] p-4 sm:p-5 rounded-xl overflow-hidden shadow-none">
-            <div className="w-full overflow-x-auto overflow-y-hidden bg-transparent scrollbar-thin">
-              <div className="min-w-[780px]">
-                <Image
-                  src={`/api/github-contributions/chart?username=${githubUser}&t=${t}`}
-                  alt="GitHub contribution heatmap"
-                  width={795}
-                  height={112}
-                  unoptimized
-                  className="w-full h-auto"
-                />
-              </div>
-            </div>
-            
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-[#30363d] pt-3 text-xs text-[#8b949e]">
-              <a 
-                href="https://docs.github.com/en/github/setting-up-and-managing-your-github-profile/managing-contribution-graphs-on-your-profile/why-are-my-contributions-not-showing-on-my-profile"
-                target="_blank"
-                rel="noreferrer"
-                className="transition-colors hover:text-[#58a6ff]"
-              >
-                Learn how we count contributions
-              </a>
-              <div className="flex items-center gap-1.5 font-mono text-[10px]">
-                <span>Less</span>
-                <span className="h-2.5 w-2.5 rounded-sm bg-[#161b22]" />
-                <span className="h-2.5 w-2.5 rounded-sm bg-[#0e4429]" />
-                <span className="h-2.5 w-2.5 rounded-sm bg-[#006d32]" />
-                <span className="h-2.5 w-2.5 rounded-sm bg-[#26a641]" />
-                <span className="h-2.5 w-2.5 rounded-sm bg-[#39d353]" />
-                <span>More</span>
-              </div>
-            </div>
-          </Card>
-        </div>
-      </Section>
+
 
         <Section id="achievements" title="Achievements">
           <Card className="overflow-hidden p-0">
