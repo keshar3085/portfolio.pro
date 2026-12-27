@@ -420,7 +420,7 @@ export default function Home() {
         </p>
 
         <div className="mt-6 flex flex-wrap gap-2">
-          {["Python", "Data Analytics", "Machine Learning", "Generative AI", "Problem Solving"].map((item) => (
+          {["Python", "Machine Learning", "Deep Learning", "Generative AI", "Problem Solving"].map((item) => (
             <span
               key={item}
               className="rounded-full border border-[#30363d] bg-[#0d1117] px-3 py-1.5 text-xs text-[#9da7b3] transition-colors hover:border-[#58a6ff]/50 hover:text-[#e6edf3]"
