@@ -484,7 +484,7 @@ export default function Home() {
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#58a6ff]">The tools behind my work</p>
                 <h3 className="mt-3 text-3xl font-semibold tracking-tight text-[#e6edf3] sm:text-4xl">My technical <span className="text-[#58a6ff]">toolkit.</span></h3>
-                <p className="mt-3 max-w-xl text-sm leading-7 text-[#9da7b3]">Technologies and concepts I’ve been exploring while building data, web and AI-powered applications.</p>
+                <p className="mt-3 max-w-xl text-sm leading-7 text-[#9da7b3]">A focused collection of languages, frameworks and technologies I use and explore across software, data and AI.</p>
               </div>
               <div className="flex items-center gap-3 self-start rounded-xl border border-[#30363d] bg-[#0d1117]/90 px-4 py-3 sm:self-auto">
                 <Code2 className="h-5 w-5 text-[#58a6ff]" />
@@ -494,33 +494,28 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {data.skills.map((group, index) => (
-              <div key={group.title} className="group overflow-hidden rounded-2xl border border-[#30363d] bg-[#111820] transition-all duration-300 hover:border-[#58a6ff]/50">
-                <div className="flex items-center justify-between border-b border-[#30363d] bg-[#151e28] px-5 py-4">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#30363d] bg-[#0d1117] text-[#58a6ff]">
-                      {group.title === "Languages" ? <Code2 className="h-4 w-4" /> :
-                       group.title === "Frontend" ? <Monitor className="h-4 w-4" /> :
-                       group.title === "Backend" ? <Terminal className="h-4 w-4" /> :
-                       group.title === "Databases" ? <Database className="h-4 w-4" /> :
-                       group.title === "Tools" ? <Wrench className="h-4 w-4" /> :
-                       <Cpu className="h-4 w-4" />}
-                    </div>
-                    <div>
-                      <h4 className="text-sm font-semibold text-[#e6edf3]">{group.title}</h4>
-                      <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#687482]">CATEGORY 0{index + 1}</p>
-                    </div>
+              <div key={group.title} className="group rounded-2xl border border-[#30363d] bg-[#111820] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#58a6ff]/50 hover:bg-[#131d28]">
+                <div className="mb-4 flex items-center gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#30363d] bg-[#0d1117] text-[#58a6ff] transition-colors group-hover:border-[#58a6ff]/50">
+                    {group.title === "Languages" ? <Code2 className="h-5 w-5" /> :
+                     group.title === "Frontend" ? <Monitor className="h-5 w-5" /> :
+                     group.title === "Backend" ? <Terminal className="h-5 w-5" /> :
+                     group.title === "Databases" ? <Database className="h-5 w-5" /> :
+                     group.title === "Tools" ? <Wrench className="h-5 w-5" /> :
+                     <Cpu className="h-5 w-5" />}
                   </div>
-                  <span className="font-mono text-xs text-[#718096]">{String(group.skills.length).padStart(2, "0")} ITEMS</span>
+                  <div className="min-w-0">
+                    <h4 className="text-sm font-semibold text-[#e6edf3]">{group.title}</h4>
+                    <p className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.16em] text-[#687482]">0{index + 1} · SKILL GROUP</p>
+                  </div>
                 </div>
-                <div className="px-5 py-1">
-                  {group.skills.map((skill, skillIndex) => (
-                    <div key={skill} className="flex items-center gap-3 border-b border-[#26313d]/80 py-3 last:border-b-0">
-                      <span className="font-mono text-[10px] text-[#58a6ff]/70">{String(skillIndex + 1).padStart(2, "0")}</span>
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#58a6ff]/70" />
-                      <span className="text-sm font-medium text-[#c9d1d9] transition-colors group-hover:text-[#e6edf3]">{skill}</span>
-                    </div>
+                <div className="flex flex-wrap gap-2">
+                  {group.skills.map((skill) => (
+                    <span key={skill} className="rounded-lg border border-[#30363d] bg-[#0d1117] px-3 py-2 text-xs font-medium text-[#bfc9d5] transition-colors hover:border-[#58a6ff]/50 hover:text-white">
+                      {skill}
+                    </span>
                   ))}
                 </div>
               </div>
