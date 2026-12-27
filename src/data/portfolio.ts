@@ -62,7 +62,7 @@ export const portfolioData: PortfolioData = {
   role: "B.Tech CSE (Data Science) Student | Aspiring Data Analyst",
 
   intro:
-    "B.Tech CSE (Data Science) student skilled in Python, SQL, data analysis, machine learning, and full-stack development. Hands-on experience through internships, vocational training, and projects in cybersecurity and data visualization.",
+    "I’m a CSE (Data Science) student who enjoys building practical applications with Python, data analytics and AI. I’ve explored cybersecurity dashboards, deep learning, intelligent document systems and web-based solutions through hands-on projects.",
 
   about:
     "Undergraduate student at Shri Shankaracharya Technical Campus with practical experience in Python, data analysis, cybersecurity log analysis, and full-stack development. Certified vocational trainee at Bhilai Steel Plant (SAIL) with project experience in building data-driven cybersecurity solutions. Also completed a Full Stack Web Development internship and the Lenovo LEAP NextGen Scholar Program. I am also exploring prompt engineering—designing, testing, and refining prompts to get more useful results from generative AI tools.",
