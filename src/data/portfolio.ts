@@ -61,7 +61,7 @@ export type PortfolioData = {
 export const portfolioData: PortfolioData = {
   name: "Keshar Sahu",
 
-  role: "CSE (Data Science) | Python · AI/ML · Generative AI",
+  role: "CSE (Data Science) | Python · AI/ML",
 
   intro:
     "I’m a Computer Science (Data Science) student passionate about building useful technology. I work across Python, data science and AI — bringing ideas to life through hands-on projects, from cybersecurity analytics to deep learning and intelligent document-based applications.",
