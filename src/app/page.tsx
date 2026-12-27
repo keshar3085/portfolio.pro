@@ -597,7 +597,7 @@ export default function Home() {
                       )}
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0d1117]/35 to-transparent" />
                       <span className="absolute left-4 top-4 rounded-md border border-[#30363d] bg-[#0d1117]/90 px-2.5 py-1 font-mono text-[10px] tracking-wider text-[#c9d1d9]">
-                        PROJECT {String(index + 1).padStart(2, "0")}
+                        {project.title === "Cybersail Log Analysis Dashboard" ? "CYBERSAIL" : project.title === "Smart Inventory Management System" ? "SMART INVENTORY" : project.title === "Satellite Image Super Resolution" ? "SATELLITE SRGAN" : project.title.toUpperCase()}
                       </span>
                     </div>
                   </div>
