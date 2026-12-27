@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Keshar Sahu — Developer Portfolio
 
-## Getting Started
+A personal portfolio showcasing my projects, technical interests, research work, and learning journey as a B.Tech Computer Science and Engineering (Data Science) student.
 
-First, run the development server:
+<p>
+  <a href="https://portfolio-pro-lsv2.vercel.app/"><img src="https://img.shields.io/badge/Live%20Portfolio-Visit-0A66C2?style=for-the-badge&logo=vercel&logoColor=white" alt="Live portfolio"></a>
+  <a href="https://www.linkedin.com/in/keshar-sahu-6710452a2/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+</p>
+
+## About
+
+This portfolio brings together selected academic and personal work across software development, data-driven applications, and AI-focused projects. It is designed to make my work, experience, and skills easy to explore in one place.
+
+## What You'll Find
+
+- **About:** Academic background and professional introduction.
+- **Projects:** Selected applications and technical work.
+- **Experience:** Internship, vocational training, and related experience.
+- **Skills:** Programming languages, frameworks, and development tools.
+- **Resume:** A view/download link to my current resume.
+
+## Featured Work
+
+- **CyberSail — SSH Log Analysis Dashboard:** A Streamlit dashboard for analysing SSH authentication logs and visualising suspicious login activity.
+- **CampusGPT — Universal AI Document Assistant:** A document-aware assistant built around retrieval-augmented generation.
+- **Satellite Image Super Resolution:** A deep learning project exploring super-resolution for remote-sensing imagery.
+- **AI-Powered Resume Screening System:** An AI/NLP project with associated published research work.
+- **Smart Inventory Management System:** An inventory-focused application project.
+
+## Built With
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Vercel
+
+## Run Locally
+
+### Prerequisites
+
+- Node.js (LTS recommended)
+- npm
+
+### Setup
 
 ```bash
+git clone https://github.com/keshar3085/portfolio.pro.git
+cd portfolio.pro
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open (https://portfolio-pro-lsv2.vercel.app/) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To create a production build:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+## Live Website
 
-To learn more about Next.js, take a look at the following resources:
+**[portfolio-pro-lsv2.vercel.app](https://portfolio-pro-lsv2.vercel.app/)**
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Connect
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **GitHub:** [keshar3085](https://github.com/keshar3085)
+- **LinkedIn:** [Keshar Sahu](https://www.linkedin.com/in/keshar-sahu-6710452a2/)
+- **Email:** [kesharsahu3085@gmail.com](mailto:kesharsahu3085@gmail.com)
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Thanks for visiting. Feel free to explore the projects and connect.
